@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARMAN CBSE NOTES | Best Study Notes</title>
+<style>
+:root{--blue:#155eef;--dark:#102044;--bg:#f5f8ff;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark)}
+header{background:white;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 2px 12px #10204412;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:900;color:var(--blue)}
+nav a{margin-left:18px;text-decoration:none;color:var(--dark);font-weight:600}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#102044,#155eef);color:white}
+.hero h1{font-size:clamp(32px,5vw,55px);margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6;max-width:600px;color:#e4ecff}
+.search{margin-top:20px;max-width:520px;display:flex;background:white;border-radius:10px;overflow:hidden}
+.search input{border:0;padding:15px;flex:1;min-width:0;outline:none;font-size:15px}
+.search button{border:0;background:#ffcc4d;padding:0 20px;font-weight:bold}
+main{max-width:1150px;margin:auto;padding:35px 20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.section-head h2{font-size:26px}
+.classes,.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;border:1px solid #e5eaf5;border-radius:15px;padding:22px;box-shadow:0 5px 20px #10204408;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #10204415}
+.class-icon{font-size:30px}
+.card h3{margin:12px 0 7px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.btn{display:inline-block;margin-top:10px;background:var(--blue);color:white;padding:10px 15px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-weight:bold}
+.subject-card{display:flex;align-items:center;gap:15px}
+.subject-icon{font-size:28px;background:#edf3ff;padding:12px;border-radius:12px}
+.subject-card h3{margin:0}
+.subject-card p{margin:6px 0}
+.notice{background:#fff8e5;border:1px solid #ffe4a3;padding:18px;border-radius:12px;margin:30px 0}
+#results{margin-top:20px}
+.chapter{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e8edf5;padding:12px 0}
+.chapter a{color:var(--blue);font-weight:bold;text-decoration:none}
+footer{text-align:center;padding:30px;background:#102044;color:white;margin-top:40px}
+footer p{color:#cbd5e1;font-size:14px}
+@media(max-width:600px){nav a{margin-left:8px;font-size:13px}.hero{padding:45px 22px}header{padding:14px}.logo{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">📘 ARMAN CBSE NOTES</div>
+ <nav><a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a></nav>
+</header>
+<section class="hero" id="home">
+ <h1>Study Smart. Score Better. 🚀</h1>
+ <p>Your learning destination for CBSE notes, chapter explanations, important questions and revision material.</p>
+ <div class="search"><input id="searchInput" placeholder="Search class, subject or chapter..." oninput="searchNotes()"><button onclick="searchNotes()">Search</button></div>
+ <div id="results"></div>
+</section>
+<main>
+<section id="classes">
+<div class="section-head"><h2>Choose Your Class 🎓</h2></div>
+<div class="classes">
+<div class="card"><div class="class-icon">📗</div><h3>Class 6</h3><p>Notes and chapter-wise study material.</p><a class="btn" href="#subjects" onclick="chooseClass(6)">Explore Class 6</a></div>
+<div class="card"><div class="class-icon">📘</div><h3>Class 7</h3><p>Easy explanations and revision notes.</p><a class="btn" href="#subjects" onclick="chooseClass(7)">Explore Class 7</a></div>
+<div class="card"><div class="class-icon">📙</div><h3>Class 8</h3><p>Important topics and practice questions.</p><a class="btn" href="#subjects" onclick="chooseClass(8)">Explore Class 8</a></div>
+<div class="card"><div class="class-icon">📕</div><h3>Class 9</h3><p>Science, Maths, SST and more.</p><a class="btn" href="#subjects" onclick="chooseClass(9)">Explore Class 9</a></div>
+<div class="card"><div class="class-icon">📒</div><h3>Class 10</h3><p>Board exam preparation and revision.</p><a class="btn" href="#subjects" onclick="chooseClass(10)">Explore Class 10</a></div>
+<div class="card"><div class="class-icon">🎓</div><h3>Class 11 & 12</h3><p>Senior secondary study resources.</p><a class="btn" href="#subjects" onclick="chooseClass(11)">Explore Class 11–12</a></div>
+</div></section>
+<div class="notice">⭐ <b>Study tip:</b> Read your notes, revise important points and practise questions regularly.</div>
+<section id="subjects">
+<div class="section-head"><h2 id="subjectHeading">Popular Subjects 📚</h2></div>
+<div class="subjects">
+<div class="card subject-card"><div class="subject-icon">🔬</div><div><h3>Science</h3><p>Physics, Chemistry, Biology</p><button class="btn" onclick="openSubject('Science')">View Notes</button></div></div>
+<div class="card subject-card"><div class="subject-icon">➗</div><div><h3>Mathematics</h3><p>Formulas and solutions</p><button class="btn" onclick="openSubject('Mathematics')">View Notes</button></div></div>
+<div class="card subject-card"><div class="subject-icon">🌍</div><div><h3>Social Science</h3><p>History, Geography, Civics</p><button class="btn" onclick="openSubject('Social Science')">View Notes</button></div></div>
+<div class="card subject-card"><div class="subject-icon">📖</div><div><h3>English</h3><p>Literature and grammar</p><button class="btn" onclick="openSubject('English')">View Notes</button></div></div>
+<div class="card subject-card"><div class="subject-icon">📝</div><div><h3>Hindi</h3><p>Lessons and grammar</p><button class="btn" onclick="openSubject('Hindi')">View Notes</button></div></div>
+</div></section>
+<section id="noteArea" class="card" style="margin-top:30px;display:none">
+<h2 id="noteTitle">Notes</h2><p id="noteDescription">Select a chapter to view its notes.</p><div id="chapterList"></div>
+</section>
+</main>
+<footer><h2>📘 ARMAN CBSE NOTES</h2><p>Learn • Revise • Practise • Succeed</p><p>Independent educational website. Not affiliated with CBSE.</p><p>© 2026 ARMAN CBSE NOTES</p></footer>
+<script>
+let selectedClass=9;
+const subjects=["Science","Mathematics","Social Science","English","Hindi"];
+const sampleChapters={
+"Science":["Matter in Our Surroundings","Is Matter Around Us Pure?","Atoms and Molecules","Structure of the Atom","The Fundamental Unit of Life","Tissues","Motion","Force and Laws of Motion","Gravitation","Sound"],
+"Mathematics":["Number Systems","Polynomials","Coordinate Geometry","Linear Equations in Two Variables","Introduction to Euclid's Geometry","Lines and Angles"],
+"Social Science":["The French Revolution","Socialism in Europe","India - Size and Location","Physical Features of India","What is Democracy? Why Democracy?"],
+"English":["Beehive - Prose","Beehive - Poems","Moments - Supplementary Reader","Grammar","Writing Skills"],
+"Hindi":["अपठित गद्यांश","व्याकरण","लेखन कौशल","पाठ्यपुस्तक के पाठ"]};
+function chooseClass(n){selectedClass=n;document.getElementById("subjectHeading").textContent="Class "+n+" Subjects 📚";document.getElementById("subjects").scrollIntoView({behavior:"smooth"});}
+function openSubject(subject){
+const area=document.getElementById("noteArea");area.style.display="block";
+document.getElementById("noteTitle").textContent="Class "+selectedClass+" • "+subject;
+document.getElementById("noteDescription").textContent="Choose a chapter. Notes can be added chapter-wise here.";
+const chapters=sampleChapters[subject]||["Chapter 1","Chapter 2","Chapter 3"];
+document.getElementById("chapterList").innerHTML=chapters.map((c,i)=>`<div class="chapter"><span>${i+1}. ${c}</span><a href="#" onclick="showNote('${subject}', '${c.replace(/'/g,"\\'")}');return false">Open →</a></div>`).join("");
+area.scrollIntoView({behavior:"smooth"});}
+function showNote(subject,chapter){document.getElementById("noteDescription").innerHTML="<b>"+chapter+"</b><br><br>Chapter notes will be published here. Add your original notes or a link to your study PDF for this chapter.";}
+function searchNotes(){
+const q=document.getElementById("searchInput").value.toLowerCase().trim();const results=document.getElementById("results");
+if(!q){results.innerHTML="";return;}const matches=[];
+subjects.forEach(s=>{(sampleChapters[s]||[]).forEach(c=>{if((s+" "+c).toLowerCase().includes(q))matches.push({s,c});});});
+results.innerHTML=matches.length?matches.slice(0,8).map(m=>`<div style="background:white;color:#102044;padding:10px;margin-top:5px;border-radius:6px">${m.s} — ${m.c} <button onclick="openSubject('${m.s}')" style="float:right">Open</button></div>`).join(""):"<p>No matching sample chapter found.</p>";
+}
+</script>
+</body>
+</html>
